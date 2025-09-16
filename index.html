@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão de Pagamentos</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div id="loginBox">
+    <h2>Login</h2>
+    <input id="username" type="text" placeholder="Usuário">
+    <input id="password" type="password" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appScreen" class="container" style="display:none;">
+  <h1>Gestão de Pagamentos</h1>
+  <div class="controls">
+    <input id="searchInput" placeholder="Pesquisar por sócio, CPF ou parcela" style="flex:1; min-width:200px;">
+    <select id="filterQuitada" style="min-width:120px;">
+      <option value="">Todos</option>
+      <option value="1">Quitadas</option>
+      <option value="0">Em aberto</option>
+    </select>
+    <button onclick="applyFilters()">Aplicar</button>
+    <button onclick="exportCSV()">Exportar CSV</button>
+    <button onclick="exportXLSX()">Exportar XLSX</button>
+    <button onclick="document.getElementById('fileInput').click()" class="secondary">Importar</button>
+    <input type="file" id="fileInput" class="file-input" accept=".csv,.xlsx">
+    <button onclick="clearAll()" class="secondary">Limpar Tudo</button>
+  </div>
+
+  <section style="margin-bottom:25px;">
+    <h2>Cadastro / Edição de Parcela</h2>
+    <div class="grid" id="formGrid">
+      <div><label>Nº Parcela</label><input id="n_parcela" type="text"></div>
+      <div><label>Vencimento</label><input id="vencimento" type="date"></div>
+      <div><label>Valor</label><input id="valor" type="number" step="0.01"></div>
+      <div><label>Nome do Sócio</label><input id="nome_socio" type="text"></div>
+      <div><label>CPF do Sócio</label><input id="cpf_socio" type="text"></div>
+      <div><label>Título do Sócio</label><input id="titulo_socio" type="text"></div>
+      <div><label>Forma de Pagamento</label>
+        <select id="forma_pagamento">
+          <option value="">Selecione</option>
+          <option>Pix</option>
+          <option>Boleto</option>
+          <option>Dinheiro</option>
+          <option>Cartão</option>
+        </select>
+      </div>
+      <div><label>Pago pelo titular?</label>
+        <select id="pago_por_titular">
+          <option value="1">Sim</option>
+          <option value="0">Não (3º)</option>
+        </select>
+      </div>
+      <div><label>Nome do Pagante</label><input id="nome_pagante" type="text"></div>
+      <div style="grid-column:1/4;">
+        <label>Observações</label>
+        <textarea id="observacoes"></textarea>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <label><input type="checkbox" id="quitada"> Quitada</label>
+        <label>Data do Pagamento: <input type="date" id="data_pagamento"></label>
+      </div>
+      <div style="grid-column:1/4;display:flex;gap:12px;">
+        <button onclick="saveParcela()">Salvar Parcela</button>
+        <button class="secondary" onclick="resetForm()">Limpar Formulário</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Parcelas</h2>
+    <div id="tableWrap" class="grid"></div>
+  </section>
+
+  <div class="footer">
+    Os dados são salvos no navegador. Para usar em outro PC, exporte ou importe arquivos.
+  </div>
+</div>
+
+<!-- MODAL IMPORTAÇÃO -->
+<div id="importModal">
+  <div id="importContent">
+    <h3>Confirme os dados importados</h3>
+    <div id="importList"></div>
+    <button onclick="confirmImport()">Confirmar Importação</button>
+    <button class="secondary" onclick="cancelImport()">Cancelar</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
